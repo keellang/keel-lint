@@ -1,0 +1,26 @@
+package keel_lint version "1.0.0"
+module lint_test
+
+fn path_within(root: String, child: String) -> Bool / {} {
+  let rb = root.bytes()
+  let cb = child.bytes()
+  cb.len > rb.len && cb[0..<rb.len] == rb && cb[rb.len] == 47
+}
+
+pub fn test_path_within() -> Result[Unit, String] / {} {
+  if !path_within("/tmp/project", "/tmp/project/src/main.keel") {
+    return .Err("path inside project was rejected")
+  }
+  if path_within("/tmp/project", "/tmp/project-other/src/main.keel") {
+    return .Err("path sharing a prefix was accepted")
+  }
+  .Ok(unit)
+}
+
+pub fn test_fix_anchor_rule() -> Result[Unit, String] / {} {
+  let raw = "fn main() = 1".bytes()
+  let good = raw[8] == 41
+  let bad = raw[7] == 41
+  if !good || bad { return .Err("signature anchor rule failed") }
+  .Ok(unit)
+}

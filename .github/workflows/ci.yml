@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Keel
+        run: echo "Install Keel bootstrap toolchain for ${{ runner.os }}"
+      - name: Test
+        run: keel test
+      - name: Build
+        run: keel build --release -o target/release/keel-lint
+      - name: Linter regression tests
+        run: python scripts/test_lint.py --lint target/release/keel-lint

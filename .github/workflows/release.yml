@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  archives:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            archive: tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release binary
+        run: keel build --release -o target/release/keel-lint
+      - name: Package archive
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p dist/keel-lint-${version}-${{ matrix.target }}
+          cp target/release/keel-lint* dist/keel-lint-${version}-${{ matrix.target }}/
+          if [ "${{ matrix.archive }}" = "tar.gz" ]; then
+            tar -C dist -czf dist/keel-lint-${version}-${{ matrix.target }}.tar.gz keel-lint-${version}-${{ matrix.target }}
+          else
+            (cd dist && 7z a keel-lint-${version}-${{ matrix.target }}.zip keel-lint-${version}-${{ matrix.target }})
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keel-lint-${{ matrix.target }}
+          path: dist/keel-lint-*
+  publish:
+    needs: archives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: sha256sum dist/keel-lint-* > dist/SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/keel-lint-*
+            dist/SHA256SUMS.txt
