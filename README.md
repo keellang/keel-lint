@@ -28,3 +28,7 @@ python scripts/test_lint.py --lint target/release/keel-lint.exe
 ```
 
 Local development uses the sibling `keel-lang/compiler` dependency declared in `keel.toml`.
+
+## License
+
+MIT + NO CLAUDE License (MITNC-1.0, `LicenseRef-MITNC-1.0`) — see [LICENSE](LICENSE).
