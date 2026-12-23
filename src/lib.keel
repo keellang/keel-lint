@@ -1,0 +1,7 @@
+package keel_lint version "1.0.0"
+module lib
+
+import module lint
+
+pub fn path_within(root: String, child: String) -> Bool / {} = lint.path_within(root, child)
+pub fn source_matches(raw: Bytes, len: Int, hash: String) -> Bool / {} = lint.source_matches(raw, len, hash)

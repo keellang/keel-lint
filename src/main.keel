@@ -1,0 +1,23 @@
+package keel_lint version "1.0.0"
+module main
+
+import package std module io
+import module lint
+
+const version: String = "keel-lint 1.0.0"
+const usage: String = "usage: keel-lint [--strict-sigs] [--fix] [--json] [--locked | --offline | --frozen] [-p PATH]\n       keel-lint --version | -v\n       keel-lint --help | -h"
+
+pub fn main(args: List[String]) -> Int / {IO, Mut} {
+  if args.len > 0 && (args[0] == "--version" || args[0] == "-v") {
+    ignore(io.println(version))
+    return 0
+  }
+  if args.len > 0 && (args[0] == "--help" || args[0] == "-h") {
+    ignore(io.println(usage))
+    return 0
+  }
+  match lint.cmd_lint(args) {
+    .Ok(code) => code,
+    .Err(e) => { ignore(io.eprintln(e)); 2 }
+  }
+}
