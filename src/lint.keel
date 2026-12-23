@@ -19,7 +19,7 @@ import package keel_compiler module pkg_host.pkg_manager as pm
 import package keel_compiler module syntax.lexer
 import package keel_compiler module check.checker
 import module json as j
-import package keel_compiler module lsp.lsp_sigs as sigs
+import package keel_compiler module check.sig_sites as sigs
 
 const help_text: String = "usage: keel lint [--strict-sigs] [--fix] [--json] [--locked | --offline | --frozen] [-p PATH]\nrules:\n  --strict-sigs  every top-level or method `fn` must declare `-> T` (reports the inferred type)\nflags:\n  --fix          insert the inferred `-> T` where it is unambiguous (scalars, std containers, same-module types); re-checks and reverts on failure\n  --json         machine-readable report on stdout\nexit status: 0 clean, 1 findings remain, 2 error"
 
