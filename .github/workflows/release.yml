@@ -77,6 +77,11 @@ jobs:
           keel test --locked
           keel build --release --locked -o "target/release/${{ matrix.exe }}"
           "./target/release/${{ matrix.exe }}" --version
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            export KEEL_BIN="$(cygpath -w "$(command -v keel)")"
+          else
+            export KEEL_BIN="$(command -v keel)"
+          fi
           python3 scripts/test_lint.py --lint "target/release/${{ matrix.exe }}"
 
       - name: Package release archive

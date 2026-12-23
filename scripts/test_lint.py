@@ -56,7 +56,7 @@ def lint_project(root, src_bytes):
 def keel_lint(keel, root, *flags):
     return run_cmd([keel, "--project", root, *flags], cwd=root)
 def suite_lint(keel):
-    keel_tool = os.environ.get("KEEL_BIN") or shutil.which("keel") or r"D:\projects\keel-lang\target\bootstrap\keel.exe"
+    keel_tool = os.environ.get("KEEL_BIN") or shutil.which("keel") or shutil.which("keel.exe") or r"D:\projects\keel-lang\target\bootstrap\keel.exe"
     checks = 0
     with tempfile.TemporaryDirectory(prefix="keel_lint_") as tmp:
         root = os.path.realpath(tmp)
