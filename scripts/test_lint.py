@@ -17,7 +17,7 @@ def write_bytes(path, data):
         f.write(data)
 
 def run_cmd(args, cwd=None, check=False):
-    return subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=check)
+    return subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120, check=check)
 
 LINT_SRC = (
     "record Point(x: Int, y: Int) {\n"
